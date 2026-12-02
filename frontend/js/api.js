@@ -1,6 +1,9 @@
 import { comprovarResposta } from './utils.js';
 
-export const API_URL = 'http://127.0.0.1:8000';
+const hostname = window.location.hostname;
+export const API_URL = hostname === 'localhost' || hostname === '127.0.0.1'
+  ? 'http://127.0.0.1:8000'
+  : window.location.origin;
 
 export async function carregarCartes() {
   const response = await fetch(`${API_URL}/cartas`, { credentials: 'include' });
