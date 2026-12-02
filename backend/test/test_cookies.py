@@ -1,6 +1,23 @@
 import pytest
+import db
 from main import app
 from httpx import ASGITransport, AsyncClient
+
+
+@pytest.fixture(autouse=True)
+def aislar_cartes_de_prova():
+    dades_originals = [dict(carta) for carta in db.cartes]
+    dades_sense_user_test = [
+        carta for carta in db.cartes
+        if carta.get("usuari_id") != "user_test"
+    ]
+    db.cartes[:] = dades_sense_user_test
+    db.guardar_cartes(db.cartes)
+
+    yield
+
+    db.cartes[:] = dades_originals
+    db.guardar_cartes(db.cartes)
 
 @pytest.mark.asyncio
 async def test_set_cookie_login():

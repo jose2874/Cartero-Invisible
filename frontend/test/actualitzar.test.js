@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals';
-import { actualitzarCarta, eliminarCartaServidor } from '../js/script.js'; // Ajusta la ruta
+import { actualitzarCarta, eliminarCarta } from '../js/api.js';
 
 
 // Mockeamos fetch globalmente para estos tests
@@ -33,7 +33,8 @@ test('actualitzarCarta fa una petició PUT amb les capçaleres i cos correctes',
         expect.objectContaining({ 
             method: 'PUT', 
             body: JSON.stringify(dades),
-            headers: { 'Content-Type': 'application/json' } 
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include'
         })
     );
 });
@@ -49,12 +50,12 @@ test('eliminarCarta fa una petició DELETE a la URL correcta', async () => {
 
 
 
-    await eliminarCartaServidor(5); // Probamos con ID 5
+    await eliminarCarta(5);
 
 
     expect(global.fetch).toHaveBeenCalledWith(
         'http://127.0.0.1:8000/cartas/5',
-        expect.objectContaining({ method: 'DELETE' })
+        expect.objectContaining({ method: 'DELETE', credentials: 'include' })
     );
 });
 
@@ -67,7 +68,6 @@ test('actualitzarCarta llança error si el servidor respon 404', async () => {
     });
 
 
-    // Esperamos que la función lance un error o lo gestione (depende de tu try/catch)
-    // Si tu función hace throw new Error:
-    await expect(actualitzarCarta(999, {})).rejects.toThrow('Error HTTP: 404');
+    await expect(actualitzarCarta(999, {}))
+        .rejects.toThrow('La carta que busques no existeix.');
 });

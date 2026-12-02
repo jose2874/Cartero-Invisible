@@ -5,14 +5,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>El Cartero Invisible</title>
-  <link rel="stylesheet" href="./style/style.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/transicio.css">
+  <script src="./js/transicio.js"></script>
 </head>
 
 <body>
+  <div class="telon-transicio" aria-hidden="true">
+    <div class="telon__panell telon__panell--esquerre"></div>
+    <div class="telon__panell telon__panell--dret"></div>
+  </div>
 
   <header>
     <h1 id="titolPrincipal">El Cartero Invisible</h1>
-    <button id="btnEsborrarCarnet" type="button">Esborrar Carnet</button>
+    <div class="carnet-controls">
+      <button id="btnEsborrarCarnet" type="button">Esborrar Carnet</button>
+      <span class="cookie-id">ID de cookie: <code id="idCookie"></code></span>
+    </div>
   </header>
 
   <main>
@@ -20,17 +29,20 @@
 
       <marquee>¡Bienvenido al Cartero Invisible!</marquee>
       <button id="btnTema" type="button">Clar🌞/Fosc🌙</button>
+      <a class="btn-principal" href="./portada.html">DASHBOARD</a>
 
     <!-- Formulari per afegir noves cartes (POST) -->
     <section class="seccio-formulari">
       <h2>Nova Carta</h2>
+      <div id="missatgeError" aria-live="polite"></div>
       <form id="formCarta">
         <input type="text" id="remitent" placeholder="El teu nom" required>
         <input type="text" id="destinatari" placeholder="A qui va dirigida?" required>
         <textarea id="contingut" placeholder="Escriu la teva carta..." required></textarea>
-        <input type="text" id="personatge" placeholder="A quin personatge escrius? (ex: Einstein)">
+        <input type="text" id="personatge" placeholder="A quin personatge escrius? (ex: Einstein)" required>
         <button type="submit" id="btnEnviar" class="btn-principal">Enviar carta</button>
       </form>
+      <div id="respostaIA" class="resposta-ia" aria-live="polite"></div>
     </section>
       <!-- Contenidor de Targetes (Vista Taulell) -->
       <div id="contenidorCartes" class="grid-cartes"></div> 
@@ -94,7 +106,7 @@
     <p>&copy; 2026 El Cartero Invisible</p>
   </footer>
 
-  <script src="./js/script.js" type="module"></script>
+  <script src="./js/app.js" type="module"></script>
 </body>
 
 </html>

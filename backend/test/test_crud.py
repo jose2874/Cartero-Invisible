@@ -1,6 +1,21 @@
 import pytest
+import db
 from main import app
 from httpx import ASGITransport, AsyncClient
+
+
+@pytest.fixture(autouse=True)
+def assegurar_carta_7():
+    if not any(carta["id"] == 7 for carta in db.cartes):
+        db.cartes.append({
+            "id": 7,
+            "remitent": "Test",
+            "destinatari": "Test",
+            "contingut": "Test",
+            "personatge": "Test",
+            "usuari_id": None,
+        })
+        db.guardar_cartes(db.cartes)
 
 @pytest.mark.asyncio
 async def test_update_carta():

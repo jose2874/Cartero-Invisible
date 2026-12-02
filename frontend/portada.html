@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cartellera - El Cartero Invisible</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/portada.css">
+  <link rel="stylesheet" href="./css/transicio.css">
+  <script src="./js/transicio.js"></script>
+</head>
+<body class="portada">
+  <div class="telon-transicio" aria-hidden="true">
+    <div class="telon__panell telon__panell--esquerre"></div>
+    <div class="telon__panell telon__panell--dret"></div>
+  </div>
+  <div class="escena-carta">
+    <div class="sobre-portada" aria-hidden="true">
+      <span class="sobre-portada__tapa"></span>
+      <span class="sobre-portada__davant"></span>
+    </div>
+    <div class="carta-portada">
+      <header>
+        <h1 id="titolPrincipal">La Cartellera</h1>
+      </header>
+      <main class="cartellera">
+        <p id="estatCartellera" class="cartellera__estat" aria-live="polite"></p>
+        <section class="xifres" aria-label="Estadistiques">
+          <article><strong id="totalCartes">0</strong><span>Cartes</span></article>
+          <article><strong id="totalPersonatges">0</strong><span>Personatges</span></article>
+          <article><strong id="totalSocis">0</strong><span>Socis</span></article>
+          <article><strong id="paraulesMitjanes">0</strong><span>Paraules mitjanes</span></article>
+        </section>
+        <section class="cartellera__ia">
+          <span>IA</span>
+          <strong id="estatIA" class="insignia insignia--error">sense clau</strong>
+        </section>
+        <section>
+          <h2>Rànquing de personatges</h2>
+          <ol id="rankingPersonatges" class="ranking"></ol>
+        </section>
+        <p><a class="btn-principal" href="./index.html">Entrar a l'oficina</a></p>
+      </main>
+    </div>
+  </div>
+  <script src="./js/portada.js" type="module"></script>
+</body>
+</html>

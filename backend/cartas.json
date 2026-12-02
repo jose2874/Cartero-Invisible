@@ -7,13 +7,6 @@
     "personatge": "Einstein"
   },
   {
-    "id": 8,
-    "remitent": "Testingsahhhhhh",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "personatge": "Test"
-  },
-  {
     "remitent": "Test",
     "destinatari": "Test",
     "contingut": "Test",
@@ -22,7 +15,7 @@
   },
   {
     "remitent": "Pau",
-    "destinatari": "Anna",
+    "destinatari": "Annas",
     "contingut": "Hola Anna!",
     "personatge": "Einstein",
     "id": 12
@@ -40,13 +33,6 @@
     "contingut": "Hola Anna!",
     "personatge": "Einstein",
     "id": 14
-  },
-  {
-    "remitent": "Test",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "personatge": "Test",
-    "id": 15
   },
   {
     "remitent": "melqui",
@@ -78,5 +64,109 @@
     "personatge": "Test",
     "usuari_id": null,
     "id": 19
+  },
+  {
+    "remitent": "a",
+    "destinatari": "s",
+    "contingut": "a",
+    "personatge": "a",
+    "usuari_id": "user_fksdsm5z",
+    "id": 20
+  },
+  {
+    "remitent": "a",
+    "destinatari": "a",
+    "contingut": "a",
+    "personatge": "a",
+    "usuari_id": "user_cx9eqjtl",
+    "id": 21
+  },
+  {
+    "remitent": "Pau",
+    "destinatari": "Anna",
+    "contingut": "Hola Anna!",
+    "personatge": "Einstein",
+    "usuari_id": null,
+    "id": 22
+  },
+  {
+    "remitent": "Pau",
+    "destinatari": "Anna",
+    "contingut": "Hola",
+    "personatge": "Einstein",
+    "usuari_id": "user_test",
+    "id": 23
+  },
+  {
+    "remitent": "Test",
+    "destinatari": "Test",
+    "contingut": "Test",
+    "personatge": "Test",
+    "usuari_id": null,
+    "id": 24
+  },
+  {
+    "remitent": "Pau",
+    "destinatari": "Anna",
+    "contingut": "Hola Anna!",
+    "personatge": "Einstein",
+    "usuari_id": null,
+    "id": 25
+  },
+  {
+    "remitent": "Pau",
+    "destinatari": "Anna",
+    "contingut": "Hola Anna!",
+    "personatge": "Einstein",
+    "usuari_id": null,
+    "id": 26
+  },
+  {
+    "remitent": "Pau",
+    "destinatari": "Anna",
+    "contingut": "Hola Anna!",
+    "personatge": "Einstein",
+    "usuari_id": null,
+    "id": 27
+  },
+  {
+    "remitent": "Pedro",
+    "destinatari": "Abascal",
+    "contingut": "El mejor presi",
+    "personatge": "a",
+    "usuari_id": "user_uipwuk8f",
+    "id": 28
+  },
+  {
+    "remitent": "Melqui",
+    "destinatari": "Winnie pooh",
+    "contingut": "Que tal?",
+    "personatge": "Einstein",
+    "usuari_id": "user_73vqe8bq",
+    "id": 29
+  },
+  {
+    "remitent": "Maiki",
+    "destinatari": "Cristiano Ronaldo",
+    "contingut": "Hola, dime como te sientes estando fuera del REal MAdrid",
+    "personatge": "Einstein",
+    "usuari_id": "user_ok4rswut",
+    "id": 30
+  },
+  {
+    "remitent": "Melqui",
+    "destinatari": "Real Madrid",
+    "contingut": "menino, com vai você fora do Real Madrid?",
+    "personatge": "Cristiano Ronaldo",
+    "usuari_id": "user_ok4rswut",
+    "id": 31
+  },
+  {
+    "remitent": "Victor",
+    "destinatari": "Nade",
+    "contingut": "Como estas siuuuuu?, todo bien bichito?",
+    "personatge": "Cristiano Ronaldo",
+    "usuari_id": "user_ok4rswut",
+    "id": 32
   }
 ]
