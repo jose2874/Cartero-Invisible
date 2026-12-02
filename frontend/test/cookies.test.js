@@ -1,4 +1,4 @@
-import { getCookie, setCookie, esborrarCookie } from '../js/script.js';
+import { getCookie, setCookie, esborrarCookie } from '../js/utils.js';
 
 beforeEach(() => {
     esborrarCookie('usuari_id');

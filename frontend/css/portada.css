@@ -1,0 +1,139 @@
+.portada {
+  min-height: 100vh;
+  padding: 32px 20px 48px;
+  background:
+    radial-gradient(ellipse at top, rgba(255, 255, 255, 0.3), transparent 55%),
+    linear-gradient(145deg, #6d9669, #9fbf87);
+}
+
+.escena-carta {
+  position: relative;
+  isolation: isolate;
+  max-width: 1000px;
+  margin: 0 auto;
+  perspective: 1200px;
+}
+
+.sobre-portada {
+  position: absolute;
+  z-index: -1;
+  top: 112px;
+  left: 3%;
+  width: 94%;
+  height: 190px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #d5a35b, #f1cf8c);
+  box-shadow: 0 18px 34px rgba(37, 45, 28, 0.28);
+}
+
+.sobre-portada__tapa {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 50% 72%);
+  background: linear-gradient(155deg, #eac57f, #c18b45);
+  transform-origin: top center;
+  backface-visibility: hidden;
+  animation: obrir-tapa 850ms cubic-bezier(0.55, 0.08, 0.35, 1) 180ms both;
+}
+
+.sobre-portada__davant {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(145deg, transparent 49.5%, #e4b96f 50%) left / 50% 100% no-repeat,
+    linear-gradient(215deg, transparent 49.5%, #d9aa60 50%) right / 50% 100% no-repeat;
+  clip-path: polygon(0 0, 50% 61%, 100% 0, 100% 100%, 0 100%);
+}
+
+.carta-portada {
+  position: relative;
+  z-index: 3;
+  padding: 28px clamp(20px, 5vw, 56px) 36px;
+  border: 1px solid rgba(126, 91, 48, 0.18);
+  border-radius: 8px;
+  background: #fffdf6;
+  box-shadow: 0 18px 45px rgba(37, 45, 28, 0.2);
+  transform-origin: top center;
+  animation: sortir-carta 7100ms cubic-bezier(0.2, 0.75, 0.25, 1) 650ms both;
+}
+
+.portada .carta-portada > header {
+  margin: 0 0 24px;
+  background: transparent;
+}
+
+.portada #titolPrincipal {
+  margin: 0;
+  color: #2c5045;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.portada .cartellera {
+  max-width: 900px;
+}
+
+.portada .xifres article,
+.portada .ranking__item,
+.portada .ranking__buit {
+  border: 1px solid rgba(44, 80, 69, 0.1);
+  background: #fff;
+}
+
+.portada .xifres strong {
+  color: #2c5045;
+}
+
+.portada .cartellera h2 {
+  color: #2c5045;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.portada .btn-principal {
+  display: inline-block;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+@keyframes obrir-tapa {
+  from { transform: rotateX(0); }
+  to { transform: rotateX(180deg); }
+}
+
+@keyframes sortir-carta {
+  from {
+    opacity: 0;
+    transform: translateY(115px) rotateX(-8deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .portada {
+    padding: 20px 12px 36px;
+  }
+
+  .carta-portada {
+    padding: 22px 16px 28px;
+  }
+
+  .sobre-portada {
+    top: 105px;
+    left: 1%;
+    width: 98%;
+    height: 170px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre-portada__tapa,
+  .carta-portada {
+    animation: none;
+  }
+}

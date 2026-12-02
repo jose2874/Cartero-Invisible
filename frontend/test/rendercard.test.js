@@ -1,4 +1,4 @@
-import { renderitzarCartes } from '../js/script.js';
+import { renderitzarCartes } from '../js/dom.js';
 
 test('renderitza les cartes correctament', () => {
     const cartes = [
