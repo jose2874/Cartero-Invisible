@@ -22,20 +22,19 @@ Aplicación web para crear, consultar, editar y eliminar cartas. El backend guar
 En PowerShell, desde la raíz del proyecto:
 
 ```powershell
-Set-Location backend
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+py -m venv backend\.venv
+.\backend\.venv\Scripts\Activate.ps1
+python -m pip install -r backend\requirements.txt
 ```
 
 La configuración de Gemini es opcional. Si se necesita, desde la raíz copia la plantilla con `Copy-Item backend\.env.example backend\.env` y añade la clave en `GEMINI_API_KEY`. No compartas ni subas claves al repositorio.
 
-Si PowerShell impide activar el entorno virtual por la política de ejecución, puedes omitir la activación y usar `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` y `.\.venv\Scripts\python.exe -m uvicorn main:app --reload` desde `backend`.
+Si PowerShell impide activar el entorno virtual por la política de ejecución, puedes omitir la activación y usar `.\backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt` y `.\backend\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload` desde la raíz del proyecto.
 
-Arranca la API desde la carpeta `backend`:
+Arranca la API desde la raíz del proyecto:
 
 ```powershell
-uvicorn main:app --reload
+uvicorn backend.main:app --reload
 ```
 
 La API estará disponible en `http://127.0.0.1:8000`. Swagger está en `http://127.0.0.1:8000/docs` y el esquema OpenAPI en `http://127.0.0.1:8000/openapi.json`.
@@ -62,6 +61,8 @@ python -m pytest
 ```
 
 `pytest.ini` configura `backend` como ruta de importación y descubre los tests de `backend/test`. `backend/test/conftest.py` crea un archivo JSON temporal y datos aislados para cada test.
+
+La aplicación FastAPI sirve también el frontend: `/` abre la oficina y `/portada.html` abre la cartellera. En Vercel, configura el directorio raíz del proyecto en la raíz del repositorio; `pyproject.toml` selecciona `backend.main:app`. Define `GEMINI_API_KEY` y `GEMINI_MODEL` en las variables de entorno de Vercel si vas a usar la IA.
 
 ## Variables de entorno
 
@@ -226,6 +227,7 @@ Los endpoints de usuarios no llevan el prefijo `/cartas`; en Swagger aparecen ba
 |---|---|
 | `POST /ia/resposta` | Genera una respuesta histórica en catalán para `personatge` y `carta`. |
 | `GET /estadistiques` | Devuelve los totales públicos y el ránquing de personatges. |
+| `GET /api/health` | Comprueba que la API está disponible. |
 
 Ejemplo de `POST /ia/resposta`:
 

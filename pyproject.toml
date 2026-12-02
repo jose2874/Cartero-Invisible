@@ -1,0 +1,11 @@
+[project]
+name = "cartero-invisible"
+version = "0.1.0"
+dependencies = [
+    "fastapi",
+    "python-dotenv",
+    "google-genai",
+]
+
+[tool.vercel]
+entrypoint = "backend.main:app"
